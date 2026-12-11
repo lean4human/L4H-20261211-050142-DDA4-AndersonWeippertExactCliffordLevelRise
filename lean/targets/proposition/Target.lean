@@ -24,10 +24,10 @@ def wishpool_target_prop : Prop :=
         if row 0 = 1 then U (Fin.tail row) (Fin.tail column)
         else (1 : Gate n) (Fin.tail row) (Fin.tail column)
       else 0
-  ∃ (n k : ℕ) (U : Gate n),
-    0 < n ∧ 0 < k ∧
-    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ ∧
-    U ∈ hierarchy n k ∧ U ∉ hierarchy n (k - 1) ∧
-    (∃ m : ℕ, 0 < m ∧ U ^ (2 ^ m) ∈ pauli n) ∧
-    ¬ (controlled n U ∈ hierarchy (n + 1) (k + 1) ∧
-      controlled n U ∉ hierarchy (n + 1) k)
+  ∀ (n k : ℕ) (U : Gate n),
+    0 < n → 0 < k →
+    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →
+    U ∈ hierarchy n k → U ∉ hierarchy n (k - 1) →
+    (∃ m : ℕ, 0 < m ∧ U ^ (2 ^ m) ∈ pauli n) →
+    controlled n U ∈ hierarchy (n + 1) (k + 1) ∧
+      controlled n U ∉ hierarchy (n + 1) k
