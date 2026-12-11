@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and $k\\ge 1$ be integers. Let $U$ be an $n$-qubit unitary",
+      "id": "target-domain",
+      "lean_fragment": "  ∀ (n k : ℕ) (U : Gate n),\n    0 < n → 0 < k →\n    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the computational basis. The Pauli group $\\mathcal P_n$ consists of tensor products of $I$, $X$, $Y$, and $Z$ times an arbitrary complex scalar of modulus one, as allowed in section two of the paper.",
+      "id": "pauli-phase-convention",
+      "lean_fragment": "  let pauli (n : ℕ) : Set (Gate n) :=\n    {P | ∃ (phase : ℂ) (shift phaseBits : Fin n → ZMod 2), ‖phase‖ = 1 ∧\n      P = fun row column => phase * ∏ t : Fin n,\n        if row t = column t + shift t\n        then (-1 : ℂ) ^ (phaseBits t * column t).val\n        else 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\mathrm{CH}_0(n)=\\varnothing$ and $\\mathrm{CH}_1(n)=\\mathcal P_n$. For each integer $j\\ge 1$, define\n$$\\mathrm{CH}_{j+1}(n)=\\{V\\in\\mathrm{U}(2^n)\\mid VPV^\\dagger\\in\\mathrm{CH}_j(n)\\text{ for every }P\\in\\mathcal P_n\\}.$$",
+      "id": "hierarchy-recursion",
+      "lean_fragment": "  let hierarchy (n level : ℕ) : Set (Gate n) :=\n    match level with\n    | 0 => ∅\n    | k + 1 =>\n      Nat.rec (motive := fun _ => Set (Gate n)) (pauli n)\n        (fun _ previous =>\n          {V | V ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ ∧\n            ∀ P ∈ pauli n, V * P * star V ∈ previous}) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U$ be an $n$-qubit unitary in $\\mathrm{CH}_k(n)\\setminus \\mathrm{CH}_{k-1}(n)$, and suppose that $U^{2^m}$ is an $n$-qubit Pauli operator for some integer $m>0$.",
+      "id": "strict-level-and-pauli-power",
+      "lean_fragment": "    U ∈ hierarchy n k → U ∉ hierarchy n (k - 1) →\n    (∃ m : ℕ, 0 < m ∧ U ^ (2 ^ m) ∈ pauli n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Add one qubit as a control, with\n$$C(U)=\\lvert 0\\rangle\\langle 0\\rvert\\otimes I+\\lvert 1\\rangle\\langle 1\\rvert\\otimes U.$$",
+      "id": "controlled-matrix",
+      "lean_fragment": "  let controlled (n : ℕ) (U : Gate n) : Gate (n + 1) :=\n    fun row column =>\n      if row 0 = column 0 then\n        if row 0 = 1 then U (Fin.tail row) (Fin.tail column)\n        else (1 : Gate n) (Fin.tail row) (Fin.tail column)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must\n$$C(U)\\in\\mathrm{CH}_{k+1}(n+1)\\setminus \\mathrm{CH}_k(n+1)$$\nhold for every such $n$, $k$, and $U$?\n\nHere the power hypothesis is the condition stated in Corollary Two dot Four dot One. The Lean target is the universal assertion in the question.",
+      "id": "exact-rise-conclusion",
+      "lean_fragment": "  ∀ (n k : ℕ) (U : Gate n),\n    0 < n → 0 < k →\n    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →\n    U ∈ hierarchy n k → U ∉ hierarchy n (k - 1) →\n    (∃ m : ℕ, 0 < m ∧ U ^ (2 ^ m) ∈ pauli n) →\n    controlled n U ∈ hierarchy (n + 1) (k + 1) ∧\n      controlled n U ∉ hierarchy (n + 1) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n\\ge 1$ 和 $k\\ge 1$ 为整数。设 $U$ 是属于 $\\mathrm{CH}_k(n)\\setminus \\mathrm{CH}_{k-1}(n)$ 的 $n$ 量子比特酉门，并且存在整数 $m>0$，使得 $U^{2^m}$ 是一个 $n$ 量子比特 Pauli 算符。增加一个控制比特，定义\n$$C(U)=\\lvert 0\\rangle\\langle 0\\rvert\\otimes I+\\lvert 1\\rangle\\langle 1\\rvert\\otimes U.$$\n对所有这样的 $n$、$k$ 和 $U$，是否必有\n$$C(U)\\in\\mathrm{CH}_{k+1}(n+1)\\setminus \\mathrm{CH}_k(n+1)$$\n成立？\n\n这里的幂次假设取自原文第二节推论二点四点一。Lean 目标是该问句中的全称命题。",
+      "id": "chinese-statement",
+      "lean_fragment": "  ∀ (n k : ℕ) (U : Gate n),\n    0 < n → 0 < k →\n    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →\n    U ∈ hierarchy n k → U ∉ hierarchy n (k - 1) →\n    (∃ m : ℕ, 0 < m ∧ U ^ (2 ^ m) ∈ pauli n) →\n    controlled n U ∈ hierarchy (n + 1) (k + 1) ∧\n      controlled n U ∉ hierarchy (n + 1) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd40fc000d1c4a703f0c473be7446ead794051e1",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the matrix conventions and records the universal assertion. Exact rise means membership one level higher and exclusion from the target level on the enlarged register.",
+      "credit": "Jonas T. Anderson and Matthew Weippert posed the question in the final paragraph of section three and established the qubit necessary conditions in section two of their preprint.",
+      "motivation": "Adding a control qubit makes the phase of the target matrix relative to the identity block. The question asks whether the exact target level and a Pauli power determine the exact level of the controlled gate.",
+      "statement": "Let $n\\ge 1$ and $k\\ge 1$ be integers. Let $U$ be an $n$-qubit unitary in $\\mathrm{CH}_k(n)\\setminus \\mathrm{CH}_{k-1}(n)$, and suppose that $U^{2^m}$ is an $n$-qubit Pauli operator for some integer $m>0$. Add one qubit as a control, with\n$$C(U)=\\lvert 0\\rangle\\langle 0\\rvert\\otimes I+\\lvert 1\\rangle\\langle 1\\rvert\\otimes U.$$\nMust\n$$C(U)\\in\\mathrm{CH}_{k+1}(n+1)\\setminus \\mathrm{CH}_k(n+1)$$\nhold for every such $n$, $k$, and $U$?\n\nHere the power hypothesis is the condition stated in Corollary Two dot Four dot One. The Lean target is the universal assertion in the question.",
+      "title": "Anderson and Weippert’s question on an exact one-level rise under qubit control"
+    },
+    "zh": {
+      "contribution": "形式化以计算基固定受控门并保留原问的全称命题。精确升一级同时要求受控门属于高一层且不属于目标门所在的层级。",
+      "credit": "乔纳斯·安德森与马修·魏珀特在预印本第三节末段提出此问，并在第二节建立量子比特受控门的必要条件。",
+      "motivation": "加入控制量子比特后，目标门的相位成为两个控制块之间的相对相位。原作者询问目标门的精确层级与泡利幂次条件能否确定受控门的精确层级。",
+      "statement": "设 $n\\ge 1$ 和 $k\\ge 1$ 为整数。设 $U$ 是属于 $\\mathrm{CH}_k(n)\\setminus \\mathrm{CH}_{k-1}(n)$ 的 $n$ 量子比特酉门，并且存在整数 $m>0$，使得 $U^{2^m}$ 是一个 $n$ 量子比特 Pauli 算符。增加一个控制比特，定义\n$$C(U)=\\lvert 0\\rangle\\langle 0\\rvert\\otimes I+\\lvert 1\\rangle\\langle 1\\rvert\\otimes U.$$\n对所有这样的 $n$、$k$ 和 $U$，是否必有\n$$C(U)\\in\\mathrm{CH}_{k+1}(n+1)\\setminus \\mathrm{CH}_k(n+1)$$\n成立？\n\n这里的幂次假设取自原文第二节推论二点四点一。Lean 目标是该问句中的全称命题。",
+      "title": "安德森与魏珀特关于增加量子比特控制后是否恰好升一级的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050142-DDA4-AndersonWeippertExactCliffordLevelRise",
+  "review_scope": {
+    "boundary_cases": "The convention of an empty zeroth level makes the exact first level the Pauli group. The target count and the exponent index both begin at one.",
+    "correspondence": {
+      "conclusion": "The controlled gate belongs to the next level and lies outside the original level on the register with one additional qubit.",
+      "correspondence": "Both language versions ask the same universal implication. Lean binds the target count, level and matrix universally and uses an existential index within the power premise.",
+      "definitions": "The definitions use computational-basis matrices, the unit-phase Pauli group, positive hierarchy levels defined by conjugation, an empty zeroth level and the leading binary control.",
+      "hypotheses": "The target count and level are positive, the target is unitary at the stated exact level, and some positive index gives the specified Pauli power.",
+      "reviewer": "site-review-BoEr5_AY9tYFVcc79mx4dwcY1yZMpCJiTI17198G90k",
+      "scope": "This is the exact-rise qubit question of section three. That section also asks about finite-level sufficiency, and section four asks about prime-dimensional qudit target order.",
+      "source_statement": "Section three asks whether adding one qubit of control always increases the exact Clifford level by one under the appropriate conditions. The manuscript specifies the condition from Corollary Two dot Four dot One."
+    },
+    "dependencies": "Equation one gives the recursion, section one subsection one fixes the control, section two permits the Pauli phase convention, and its corollary gives the explicit power premise. The target imports Mathlib.",
+    "domains": "Gate entries are complex, basis indices are binary strings, and natural numbers with positivity premises model the positive integer counts and indices.",
+    "nonvacuity": "The one-qubit identity supplies admissible first-level input. The handed-off determinant-one four-qubit input has exact level two, exact order sixteen and a Pauli eighth power.",
+    "preparer": "site-publication-dd40fc000d1c4a703f0c473be7446ead794051e1",
+    "reviewer": "site-review-BoEr5_AY9tYFVcc79mx4dwcY1yZMpCJiTI17198G90k",
+    "source_sha256": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903",
+    "target_digest": "9c75fd0d29b99cd03d81b8b639ecb990e77ac081698d9cd38f36d229a448a035"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas T. Anderson",
+      "Matthew Weippert"
+    ],
+    "locator": "Final paragraph of section three, But is it sufficient, on printed page six.",
+    "path": "README.md",
+    "prior_credit": "Anderson and Weippert posed the question and proved the necessary conditions for controlled qubit gates in the preceding section.",
+    "revision": "dd40fc000d1c4a703f0c473be7446ead794051e1",
+    "sha256": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903"
+  },
+  "source_digest": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903",
+  "sources": {
+    "README.md": {
+      "sha256": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let Gate (n : ℕ) := Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ\n  let pauli (n : ℕ) : Set (Gate n) :=\n    {P | ∃ (phase : ℂ) (shift phaseBits : Fin n → ZMod 2), ‖phase‖ = 1 ∧\n      P = fun row column => phase * ∏ t : Fin n,\n        if row t = column t + shift t\n        then (-1 : ℂ) ^ (phaseBits t * column t).val\n        else 0}\n  let hierarchy (n level : ℕ) : Set (Gate n) :=\n    match level with\n    | 0 => ∅\n    | k + 1 =>\n      Nat.rec (motive := fun _ => Set (Gate n)) (pauli n)\n        (fun _ previous =>\n          {V | V ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ ∧\n            ∀ P ∈ pauli n, V * P * star V ∈ previous}) k\n  let controlled (n : ℕ) (U : Gate n) : Gate (n + 1) :=\n    fun row column =>\n      if row 0 = column 0 then\n        if row 0 = 1 then U (Fin.tail row) (Fin.tail column)\n        else (1 : Gate n) (Fin.tail row) (Fin.tail column)\n      else 0\n  ∀ (n k : ℕ) (U : Gate n),\n    0 < n → 0 < k →\n    U ∈ Matrix.unitaryGroup (Fin n → ZMod 2) ℂ →\n    U ∈ hierarchy n k → U ∉ hierarchy n (k - 1) →\n    (∃ m : ℕ, 0 < m ∧ U ^ (2 ^ m) ∈ pauli n) →\n    controlled n U ∈ hierarchy (n + 1) (k + 1) ∧\n      controlled n U ∉ hierarchy (n + 1) k\n",
+    "state": "preparing",
+    "target_digest": "9c75fd0d29b99cd03d81b8b639ecb990e77ac081698d9cd38f36d229a448a035"
+  },
+  "target_id": "proposition"
+}

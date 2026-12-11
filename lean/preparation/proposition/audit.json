@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes one target qubit and level one, with the empty target register excluded by positivity.",
+      "clause": "target-domain",
+      "conclusion": "Every target matrix in this domain is subject to the exact-level and power premises that follow.",
+      "definitions": "Both matrix indices are bit strings of the positive target count, in the computational basis.",
+      "dependencies": "Natural numbers, binary indices, complex matrices and the unitary group are Mathlib objects.",
+      "hypotheses": "The count and level are positive integers and the target belongs to the matrix unitary group.",
+      "nonvacuity": "The one-qubit identity satisfies unitarity and supplies admissible first-level input.",
+      "quantifiers": "The universal statement binds the target count, level and complex matrix before its premises.",
+      "scope_and_credit": "The quantification is over qubit gates, the setting of Anderson and Weippert’s first three sections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero shift and sign strings give all phase multiples of identity, including negative identity.",
+      "clause": "pauli-phase-convention",
+      "conclusion": "The product yields exactly an overall unit-circle phase times a tensor product of single-qubit Pauli factors.",
+      "definitions": "Single-site shift and sign give I, X, Z and X times Z. The last gives Y after absorbing its scalar phase.",
+      "dependencies": "The Pauli entry formula uses the computational basis and binary signs in the finite product.",
+      "hypotheses": "The scalar has complex norm one and each entry is zero unless its row is the shifted column.",
+      "nonvacuity": "Scalar one and both strings zero give the identity as a member of this group.",
+      "quantifiers": "Each Pauli admits a scalar and two binary strings defined at every position of the target register.",
+      "scope_and_credit": "The paragraph following Lemma Two dot One allows the convention with arbitrary unit-circle phase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is the zero branch and the natural-number recursion returns its Pauli base at level one.",
+      "clause": "hierarchy-recursion",
+      "conclusion": "The conjugation product lies in the preceding level. Matrix star is the adjoint.",
+      "definitions": "Level zero is empty, level one is the Pauli group and higher levels use unitary conjugation.",
+      "dependencies": "Matrix multiplication and conjugate transpose give the conjugation action in equation one.",
+      "hypotheses": "At each successor above level one, the matrix is unitary and the conjugation test ranges over all Pauli matrices.",
+      "nonvacuity": "The identity is Pauli and fixes every Pauli by conjugation, giving an inhabitant of each positive level.",
+      "quantifiers": "The hierarchy is defined for each register size and level. The successor requires the test for every Pauli.",
+      "scope_and_credit": "The authors give the positive levels. The manuscript makes exact level one meaningful by adding the empty zeroth level.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Level one uses the empty predecessor and the smallest eligible power index gives the square.",
+      "clause": "strict-level-and-pauli-power",
+      "conclusion": "These three tests constrain the input before the two controlled-level conclusions are required.",
+      "definitions": "Exact level means membership at the stated level and exclusion from its predecessor. The exponent is two raised to the index.",
+      "dependencies": "Finite hierarchy membership and the Pauli-power premise are the conditions written in Corollary Two dot Four dot One.",
+      "hypotheses": "The target must pass both exact-level tests and the indicated matrix power must lie in the Pauli group of the same register.",
+      "nonvacuity": "The handed-off exact second-level example gives exponent index three by its negative-identity eighth power.",
+      "quantifiers": "For each universally bound input, a positive exponent index may be chosen for its Pauli power.",
+      "scope_and_credit": "The manuscript cites that corollary to specify its reading of appropriate conditions. The theorem and appendix give stronger formulations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two control labels select their respective blocks throughout the positive target count domain.",
+      "clause": "controlled-matrix",
+      "conclusion": "The block rule is the displayed projector formula and retains the target phase relative to the identity block.",
+      "definitions": "Equal leading bits select the identity block at zero and the target block at one. Unequal leading bits give zero.",
+      "dependencies": "The finite index tail drops the leading control bit and the matrix identity supplies the control-zero block.",
+      "hypotheses": "The tail indices have the original register size and the activated block uses the fixed target matrix.",
+      "nonvacuity": "The target identity gives the controlled identity, and phase multiples can give distinct control-block phases.",
+      "quantifiers": "The entry formula applies to each row and column of the computational basis with one additional bit.",
+      "scope_and_credit": "Section one subsection one fixes the same leading control position and activation in state one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both membership tests use the enlarged register. At input level one the output tests are levels two and one.",
+      "clause": "exact-rise-conclusion",
+      "conclusion": "The final conjunction gives the affirmative universal assertion queried in the paper. Its negation is a separate proof obligation.",
+      "definitions": "The stated level difference expands to next-level membership and exclusion from the original numerical level.",
+      "dependencies": "The conclusion uses the recursive hierarchy and the fixed control block definition on the enlarged register.",
+      "hypotheses": "Unitarity, exact target level and existence of a Pauli power jointly supply the premises of the implication.",
+      "nonvacuity": "The handed-off exact second-level example has every input premise and fails the next-level membership test.",
+      "quantifiers": "The exact output assertion applies to every positive target count, positive level and admissible unitary.",
+      "scope_and_credit": "The final paragraph on printed page six poses exact rise as a separate question after finite-membership sufficiency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Chinese text has the same minimum target count and level and adds one qubit to the target register.",
+      "clause": "chinese-statement",
+      "conclusion": "The Chinese question asks for membership one level higher and exclusion from the original level and identifies the universal Lean assertion.",
+      "definitions": "The Chinese question uses the same block matrix and exact-level differences on the two register sizes.",
+      "dependencies": "The bilingual claim uses one common Pauli convention, zero level, conjugation recursion and leading control definition.",
+      "hypotheses": "The Chinese text requires positivity, unitarity, exact input level and the stated nested power into the Pauli group.",
+      "nonvacuity": "The admissible identity input and the handed-off second-level counterexample meet the same Chinese and English premises.",
+      "quantifiers": "The Chinese wording has the same universal domain and a positive existential index in the premise.",
+      "scope_and_credit": "The translation refers to the same coauthors’ question in section three and the same section two corollary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0db718a9300fe3409324a31b4de44a5696ea3c21e5188c76da69e5833e5a491f",
+  "repository": "lean4human/L4H-20261211-050142-DDA4-AndersonWeippertExactCliffordLevelRise",
+  "reviewer_operation": "site-review-BoEr5_AY9tYFVcc79mx4dwcY1yZMpCJiTI17198G90k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause evidence covers the universal domain, unitarity, the permitted Pauli phase, the initial hierarchy levels, recursive conjugation, both exact input tests, the positive existential Pauli-power premise, the controlled matrix and both exact output tests. It anchors the full Chinese question. The source is the final paragraph of section three of Anderson and Weippert’s preprint version three, with the power premise taken from the stated qubit corollary.",
+  "source_digest": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903",
+  "target_id": "proposition"
+}
