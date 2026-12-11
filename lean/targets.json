@@ -24,6 +24,30 @@
           "value": "确定目标门的层级及其幂次条件是否足以推出受控门的精确层级。"
         }
       },
+      "review": {
+        "boundary_cases": "The convention of an empty zeroth level makes the exact first level the Pauli group. The target count and the exponent index both begin at one.",
+        "correspondence": {
+          "conclusion": "The controlled gate belongs to the next level and lies outside the original level on the register with one additional qubit.",
+          "correspondence": "Both language versions ask the same universal implication. Lean binds the target count, level and matrix universally and uses an existential index within the power premise.",
+          "definitions": "The definitions use computational-basis matrices, the unit-phase Pauli group, positive hierarchy levels defined by conjugation, an empty zeroth level and the leading binary control.",
+          "hypotheses": "The target count and level are positive, the target is unitary at the stated exact level, and some positive index gives the specified Pauli power.",
+          "reviewer": "site-review-BoEr5_AY9tYFVcc79mx4dwcY1yZMpCJiTI17198G90k",
+          "scope": "This is the exact-rise qubit question of section three. That section also asks about finite-level sufficiency, and section four asks about prime-dimensional qudit target order.",
+          "source_statement": "Section three asks whether adding one qubit of control always increases the exact Clifford level by one under the appropriate conditions. The manuscript specifies the condition from Corollary Two dot Four dot One."
+        },
+        "dependencies": "Equation one gives the recursion, section one subsection one fixes the control, section two permits the Pauli phase convention, and its corollary gives the explicit power premise. The target imports Mathlib.",
+        "domains": "Gate entries are complex, basis indices are binary strings, and natural numbers with positivity premises model the positive integer counts and indices.",
+        "evidence": {
+          "audit_sha256": "ca2826e58155dcd752ac7b515145c4101190d0d9411a328f1cfd74267fff5b2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0db718a9300fe3409324a31b4de44a5696ea3c21e5188c76da69e5833e5a491f"
+        },
+        "nonvacuity": "The one-qubit identity supplies admissible first-level input. The handed-off determinant-one four-qubit input has exact level two, exact order sixteen and a Pauli eighth power.",
+        "preparer": "site-publication-dd40fc000d1c4a703f0c473be7446ead794051e1",
+        "reviewer": "site-review-BoEr5_AY9tYFVcc79mx4dwcY1yZMpCJiTI17198G90k",
+        "source_sha256": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903",
+        "target_digest": "9c75fd0d29b99cd03d81b8b639ecb990e77ac081698d9cd38f36d229a448a035"
+      },
       "source": {
         "authors": [
           "Jonas T. Anderson",
@@ -35,7 +59,7 @@
         "revision": "dd40fc000d1c4a703f0c473be7446ead794051e1",
         "sha256": "23029f66177268c096845f355024f74e035b2ea8fa2af21010cf192f06ba1903"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c75fd0d29b99cd03d81b8b639ecb990e77ac081698d9cd38f36d229a448a035"
     }
   }
